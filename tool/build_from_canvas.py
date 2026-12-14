@@ -166,6 +166,12 @@ body = body.replace("Made with care .", "Made with care.")
 title = "Pompie: a calm learning game for ages 3 to 6"
 desc = ("Sail from island to island with Pompie to find, count and name everyday things. "
         "No ads, no accounts, nothing leaves the device. Coming soon to the App Store.")
+FONT_DIR = Path(__file__).parent / "fonts"
+FONTS = """<link rel="preload" href="assets/fonts/fredoka-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-display:swap;font-weight:300 700;src:url(assets/fonts/fredoka-latin-wght.woff2) format('woff2-variations'),url(assets/fonts/fredoka-latin-wght.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-display:swap;font-weight:300 700;src:url(assets/fonts/fredoka-latin-ext-wght.woff2) format('woff2-variations'),url(assets/fonts/fredoka-latin-ext-wght.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>"""
 out = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -182,9 +188,7 @@ out = f"""<!doctype html>
 <meta name="theme-color" content="#E8F5FD">
 <link rel="icon" type="image/png" href="assets/pompie-icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
+{FONTS}
 <style>
 html{{scroll-behavior:smooth}}
 
@@ -210,4 +214,9 @@ icon = Image.open(ICON_PNG).convert("RGB")
 icon.resize((96, 96), Image.LANCZOS).save(OUT / "assets/pompie-icon.png")
 icon.resize((180, 180), Image.LANCZOS).save(OUT / "assets/apple-touch-icon.png")
 (OUT / ".nojekyll").write_text("")
+(OUT / "assets/fonts").mkdir()
+shutil.copy(FONT_DIR / "fredoka-latin-wght-normal.woff2", OUT / "assets/fonts/fredoka-latin-wght.woff2")
+shutil.copy(FONT_DIR / "fredoka-latin-ext-wght-normal.woff2", OUT / "assets/fonts/fredoka-latin-ext-wght.woff2")
+shutil.copy(FONT_DIR / "LICENSE", OUT / "assets/fonts/OFL-LICENSE.txt")
+(OUT / "privacy.html").write_text((Path(__file__).parent / "privacy.html").read_text().replace("<!--FONTS-->", FONTS))
 print("built", OUT, len(out), "bytes")
