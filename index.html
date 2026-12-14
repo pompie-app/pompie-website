@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pompie: a calm learning game for ages 3 to 6</title>
+<meta name="description" content="Pompie sails your child from island to island to find, count and name the things of everyday life, in Dutch or English. No ads, no accounts, nothing leaves the device. Coming soon to the App Store.">
+<meta property="og:title" content="Pompie: a calm learning game for ages 3 to 6">
+<meta property="og:description" content="Pompie sails your child from island to island to find, count and name the things of everyday life, in Dutch or English. No ads, no accounts, nothing leaves the device. Coming soon to the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/ipad-map.jpg">
+<meta name="theme-color" content="#E8F5FD">
+<link rel="icon" type="image/png" href="assets/pompie-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+@media (max-width: 640px){nav a[href="#meet"],nav a[href="#islands"],nav a[href="#parents"]{display:none}#launch>div{padding:48px 28px !important;border-radius:32px !important}}
+body{margin:0}
+a{color:#1C3E57}a:hover{color:#2E8BE6}
+@keyframes pw-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pw-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pw-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(60px)}}
+@keyframes pw-wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-80px)}}
+@keyframes pw-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-1deg)}}
+.pw-rise{animation:pw-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.pw-d1{animation-delay:.12s}.pw-d2{animation-delay:.24s}.pw-d3{animation-delay:.36s}.pw-d4{animation-delay:.5s}
+.pw-float{animation:pw-float 7s ease-in-out infinite}
+.pw-float2{animation:pw-float 8s ease-in-out 1.4s infinite}
+.pw-drift{animation:pw-drift 46s ease-in-out infinite}
+.pw-drift2{animation:pw-drift 60s ease-in-out 6s infinite reverse}
+.pw-wave{animation:pw-wave 14s ease-in-out infinite}
+.pw-wave2{animation:pw-wave 18s ease-in-out 2s infinite reverse}
+.pw-bob{animation:pw-bob 5s ease-in-out infinite}
+.pw-bob2{animation:pw-bob 5.6s ease-in-out .8s infinite}
+.pw-bob3{animation:pw-bob 6s ease-in-out 1.6s infinite}
+.pw-lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pw-lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(28,62,87,.12)}
+.pw-btn{transition:transform .2s,box-shadow .2s}
+.pw-btn:hover{transform:translateY(-2px)}
+@supports (animation-timeline: view()){.pw-reveal{animation:pw-rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@media (prefers-reduced-motion: reduce){.pw-rise,.pw-float,.pw-float2,.pw-drift,.pw-drift2,.pw-wave,.pw-wave2,.pw-bob,.pw-bob2,.pw-bob3,.pw-reveal{animation:none !important}.pw-lift,.pw-btn{transition:none}}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .pw-plus{transform:rotate(45deg)}
+.pw-plus{transition:transform .25s}
+.pmp-fb-b{transform-box:fill-box;transform-origin:50% 100%}
+.pmp-fb-c{transform-box:fill-box;transform-origin:50% 50%}
+.pmp-fb-t{transform-box:fill-box;transform-origin:50% 0%}
+@keyframes pmp-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(0.99,1.018)}}
+@keyframes pmp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pmp-pop{0%{transform:scale(1)}12%{transform:scale(1.09)}26%{transform:scale(0.97)}40%{transform:scale(1.02)}55%,100%{transform:scale(1)}}
+@keyframes pmp-rock{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.5deg)}}
+@keyframes pmp-nudge{0%,100%{transform:rotate(0deg) translateX(0)}50%{transform:rotate(3deg) translateX(5px)}}
+@keyframes pmp-hop{0%,60%,100%{transform:translateY(0) scale(1,1)}8%{transform:translateY(0) scale(1.07,0.92)}22%{transform:translateY(-34px) scale(0.97,1.04)}38%{transform:translateY(0) scale(1.05,0.95)}48%{transform:translateY(0) scale(1,1)}}
+@keyframes pmp-jump{0%,70%,100%{transform:translateY(0) scale(1,1)}6%{transform:translateY(0) scale(1.08,0.9)}18%{transform:translateY(-56px) scale(0.96,1.05)}30%{transform:translateY(0) scale(1.06,0.94)}38%{transform:translateY(0) scale(1.06,0.92)}48%{transform:translateY(-40px) scale(0.97,1.04)}58%{transform:translateY(0) scale(1.04,0.96)}64%{transform:translateY(0) scale(1,1)}}
+@keyframes pmp-doze{0%,100%{transform:rotate(0deg) scale(1,1)}50%{transform:rotate(1.5deg) scale(1.01,0.985)}}
+@keyframes pmp-sleep{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,0.975)}}
+@keyframes pmp-settleA{0%{transform:scale(1.05,0.93)}40%{transform:scale(0.98,1.03)}70%{transform:scale(1.01,0.99)}100%{transform:scale(1,1)}}
+@keyframes pmp-settleB{0%{transform:scale(1.05,0.93)}40%{transform:scale(0.98,1.03)}70%{transform:scale(1.01,0.99)}100%{transform:scale(1,1)}}
+@keyframes pmp-jigA{0%{transform:rotate(0deg)}20%{transform:rotate(-9deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(0deg)}}
+@keyframes pmp-jigB{0%{transform:rotate(0deg)}20%{transform:rotate(-9deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(0deg)}}
+@keyframes pmp-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes pmp-spring{0%{transform:scaleY(1)}12%{transform:scaleY(1.2)}26%{transform:scaleY(0.92)}40%{transform:scaleY(1.06)}55%,100%{transform:scaleY(1)}}
+@keyframes pmp-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes pmp-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(0.08)}}
+@keyframes pmp-talk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.4)}}
+@keyframes pmp-armSwayL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+@keyframes pmp-armSwayR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg)}}
+@keyframes pmp-gestL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}
+@keyframes pmp-gestR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-18deg)}}
+@keyframes pmp-waveR{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-12deg)}}
+@keyframes pmp-flapL{0%,60%,100%{transform:rotate(0deg)}8%{transform:rotate(-3deg)}22%{transform:rotate(34deg)}38%{transform:rotate(-2deg)}48%{transform:rotate(0deg)}}
+@keyframes pmp-flapR{0%,60%,100%{transform:rotate(0deg)}8%{transform:rotate(3deg)}22%{transform:rotate(-34deg)}38%{transform:rotate(2deg)}48%{transform:rotate(0deg)}}
+@keyframes pmp-pumpL{0%,70%,100%{transform:rotate(0deg)}6%{transform:rotate(-4deg)}18%{transform:rotate(8deg)}30%{transform:rotate(-2deg)}38%{transform:rotate(-4deg)}48%{transform:rotate(6deg)}58%{transform:rotate(-1deg)}64%{transform:rotate(0deg)}}
+@keyframes pmp-pumpR{0%,70%,100%{transform:rotate(0deg)}6%{transform:rotate(4deg)}18%{transform:rotate(-8deg)}30%{transform:rotate(2deg)}38%{transform:rotate(4deg)}48%{transform:rotate(-6deg)}58%{transform:rotate(1deg)}64%{transform:rotate(0deg)}}
+@keyframes pmp-flingL{0%{transform:rotate(-3deg)}14%{transform:rotate(18deg)}30%{transform:rotate(-1deg)}45%,100%{transform:rotate(0deg)}}
+@keyframes pmp-flingR{0%{transform:rotate(3deg)}14%{transform:rotate(-18deg)}30%{transform:rotate(1deg)}45%,100%{transform:rotate(0deg)}}
+@keyframes pmp-pointR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)}}
+@keyframes pmp-zfloat{0%{opacity:0;transform:translate(0,10px)}25%{opacity:0.75}100%{opacity:0;transform:translate(16px,-34px)}}
+@keyframes pmp-twinkle{0%,100%{transform:scale(0.55);opacity:0.35}50%{transform:scale(1.1);opacity:1}}
+@keyframes pmp-dots{0%,100%{opacity:0.25}50%{opacity:1}}
+.pmp-a-breathe{animation:pmp-breathe 3.2s ease-in-out infinite}
+.pmp-a-bob{animation:pmp-bob 1.1s ease-in-out infinite}
+.pmp-a-pop{animation:pmp-pop 1.8s ease-in-out infinite}
+.pmp-a-rock{animation:pmp-rock 2.4s ease-in-out infinite}
+.pmp-a-nudge{animation:pmp-nudge 1.6s ease-in-out infinite}
+.pmp-a-hop{animation:pmp-hop 1.6s ease-in-out infinite}
+.pmp-a-jump{animation:pmp-jump 2.4s ease-in-out infinite}
+.pmp-a-doze{animation:pmp-doze 4s ease-in-out infinite}
+.pmp-a-sleep{animation:pmp-sleep 4.8s ease-in-out infinite}
+.pmp-a-settleA{animation:pmp-settleA 0.5s ease-out 1}
+.pmp-a-settleB{animation:pmp-settleB 0.5s ease-out 1}
+.pmp-a-jigA{animation:pmp-jigA 0.7s ease-out 1}
+.pmp-a-jigB{animation:pmp-jigB 0.7s ease-out 1}
+.pmp-a-sway{animation:pmp-sway 3.2s ease-in-out infinite}
+.pmp-a-spring{animation:pmp-spring 1.8s ease-in-out infinite}
+.pmp-a-wiggle{animation:pmp-wiggle 0.8s ease-in-out infinite}
+.pmp-a-blink{animation:pmp-blink 6.5s ease-in-out infinite}
+.pmp-a-talk{animation:pmp-talk 0.56s ease-in-out infinite}
+.pmp-a-armSwayL{animation:pmp-armSwayL 3.2s ease-in-out infinite}
+.pmp-a-armSwayR{animation:pmp-armSwayR 3.2s ease-in-out infinite}
+.pmp-a-gestL{animation:pmp-gestL 1.1s ease-in-out infinite}
+.pmp-a-gestR{animation:pmp-gestR 0.9s ease-in-out 0.2s infinite}
+.pmp-a-waveR{animation:pmp-waveR 1.2s ease-in-out infinite}
+.pmp-a-flapL{animation:pmp-flapL 1.6s ease-in-out infinite}
+.pmp-a-flapR{animation:pmp-flapR 1.6s ease-in-out infinite}
+.pmp-a-pumpL{animation:pmp-pumpL 2.4s ease-in-out infinite}
+.pmp-a-pumpR{animation:pmp-pumpR 2.4s ease-in-out infinite}
+.pmp-a-flingL{animation:pmp-flingL 1.8s ease-out infinite}
+.pmp-a-flingR{animation:pmp-flingR 1.8s ease-out infinite}
+.pmp-a-pointR{animation:pmp-pointR 1.6s ease-in-out infinite}
+.pmp-a-z{animation:pmp-zfloat 3.6s ease-out infinite}
+.pmp-a-z2{animation:pmp-zfloat 3.6s ease-out 1.2s infinite}
+.pmp-a-z3{animation:pmp-zfloat 3.6s ease-out 2.4s infinite}
+.pmp-a-tw{animation:pmp-twinkle 1.6s ease-in-out infinite}
+.pmp-a-tw2{animation:pmp-twinkle 1.6s ease-in-out 0.5s infinite}
+.pmp-a-tw3{animation:pmp-twinkle 1.6s ease-in-out 1s infinite}
+.pmp-a-d1{animation:pmp-dots 1.5s ease-in-out infinite}
+.pmp-a-d2{animation:pmp-dots 1.5s ease-in-out 0.25s infinite}
+.pmp-a-d3{animation:pmp-dots 1.5s ease-in-out 0.5s infinite}
+@keyframes pmp-drowse{0%,35%{transform:scaleY(0.72)}50%,78%{transform:scaleY(0.08)}92%,100%{transform:scaleY(0.72)}}
+.pmp-a-drowse{animation:pmp-drowse 4s ease-in-out infinite}
+.pmp-tr{transition:transform 0.5s cubic-bezier(0.45, 0, 0.25, 1)}
+.pmp-tr-arm{transition:transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1)}
+.pmp-tr-o{transition:opacity 0.22s ease-in-out}
+@media (prefers-reduced-motion: reduce){[class*="pmp-a-"]{animation:none !important}.pmp-tr,.pmp-tr-arm,.pmp-tr-o{transition:none !important}}
+</style>
+</head>
+<body>
+<div style="width: 100%; background: #FFFFFF; font-family: 'Fredoka', system-ui, sans-serif; color: #1C3E57; overflow-x: hidden">
+
+<!-- Hero -->
+<header style="position: relative; background: linear-gradient(180deg, #E8F5FD 0%, #D6EEFD 70%, #CBE8FC 100%); overflow: hidden">
+<svg class="pw-drift" viewBox="0 0 220 70" aria-hidden="true" style="position: absolute; left: 4%; top: 140px; width: 190px">
+<path d="M30 60C12 60 4 48 10 38C16 28 30 28 36 32C40 14 64 8 78 20C88 4 118 6 124 26C140 18 166 24 166 44C182 42 196 52 190 60Z" fill="#FFFFFF" opacity="0.9"></path>
+</svg>
+<svg class="pw-drift2" viewBox="0 0 220 70" aria-hidden="true" style="position: absolute; left: 44%; top: 92px; width: 130px">
+<path d="M30 60C12 60 4 48 10 38C16 28 30 28 36 32C40 14 64 8 78 20C88 4 118 6 124 26C140 18 166 24 166 44C182 42 196 52 190 60Z" fill="#FFFFFF" opacity="0.75"></path>
+</svg>
+<svg class="pw-drift" viewBox="0 0 220 70" aria-hidden="true" style="position: absolute; right: 3%; top: 210px; width: 160px">
+<path d="M30 60C12 60 4 48 10 38C16 28 30 28 36 32C40 14 64 8 78 20C88 4 118 6 124 26C140 18 166 24 166 44C182 42 196 52 190 60Z" fill="#FFFFFF" opacity="0.8"></path>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: -120px; right: -120px; bottom: 0; height: 130px">
+<svg class="pw-wave" viewBox="0 0 1680 130" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 130px; display: block">
+<path d="M0 64C210 22 420 22 630 54C840 86 1050 86 1260 56C1470 26 1575 30 1680 48V130H0Z" fill="#9AD3FB"></path>
+</svg>
+<svg class="pw-wave2" viewBox="0 0 1680 130" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 92px; display: block">
+<path d="M0 50C240 22 480 22 720 44C960 66 1200 66 1440 44C1560 34 1620 34 1680 40V130H0Z" fill="#74C1F7"></path>
+</svg>
+</div>
+
+<nav aria-label="Main" style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1C3E57">
+<img src="assets/pompie-icon.png" alt="" width="40" height="40" style="display: block; border-radius: 9px"><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Pompie</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<a href="#meet" style="font-size: 17px; font-weight: 500; text-decoration: none">Meet Pompie</a>
+<a href="#islands" style="font-size: 17px; font-weight: 500; text-decoration: none">The islands</a>
+<a href="#parents" style="font-size: 17px; font-weight: 500; text-decoration: none">For parents</a>
+<a class="pw-btn" href="#launch" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px; background: #1C3E57; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Coming soon</a>
+</div>
+</nav>
+
+<div id="top" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 36px 32px 170px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="pw-rise" style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; background: #FFFFFF; font-size: 16px; font-weight: 600; color: #2E6FB8">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #8FD35E"></span>A calm learning game for ages 3 to 6</p>
+<h1 class="pw-rise pw-d1" style="margin: 0; font-size: clamp(46px, 5.6vw, 78px); line-height: 1.02; font-weight: 700; letter-spacing: -1.8px">A calm little world for first words</h1>
+<p class="pw-rise pw-d2" style="margin: 0; max-width: 520px; font-size: 21px; line-height: 1.5; color: #4A6378">Pompie sails your child from island to island to find, count and name the things of everyday life, in Dutch or English. A short, happy play, and then Pompie goes to sleep.</p>
+<div class="pw-rise pw-d3" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a class="pw-btn" href="#launch" style="display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 28px; border-radius: 30px; background: #FFC844; box-shadow: 0 4px 0 #E3A21A; color: #1C3E57; font-size: 19px; font-weight: 600; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3V15M7 10L12 15L17 10M5 20H19" stroke="#1C3E57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Coming soon to the App Store</a>
+<a class="pw-btn" href="#meet" style="display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 24px; border-radius: 30px; background: #FFFFFF; color: #1C3E57; font-size: 18px; font-weight: 600; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#1C3E57" stroke-width="2"></circle><path d="M10 8.5L15.5 12L10 15.5Z" fill="#1C3E57"></path></svg>
+Meet Pompie</a>
+</div>
+<ul class="pw-rise pw-d4" style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px">
+<li style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #4A6378"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Dutch &amp; English</li>
+<li style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #4A6378"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>No ads, no accounts</li>
+<li style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #4A6378"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>iPhone &amp; iPad</li>
+</ul>
+</div>
+
+<div class="pw-rise pw-d2" style="flex: 1.25 1 520px; min-width: 0; position: relative; aspect-ratio: 640 / 540">
+<div class="pw-float" style="position: absolute; right: 0; top: 4%; width: 90%">
+<div style="border-radius: 34px; background: #1B2A38; padding: 2.6%; box-shadow: 0 30px 70px rgba(28, 62, 87, 0.28)">
+<img src="assets/ipad-map.jpg" alt="Pompie's island map on iPad, with the islands around a sunny bay" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px">
+</div>
+</div>
+<div class="pw-float2" style="position: absolute; left: 0; bottom: 2%; width: 26%">
+<div style="border-radius: 30px; background: #1B2A38; padding: 6%; box-shadow: 0 24px 50px rgba(28, 62, 87, 0.3)">
+<img src="assets/iphone-find.jpg" alt="A find game on iPhone: Pompie asks for the bed" style="display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 22px">
+</div>
+</div>
+<div style="position: absolute; right: -2%; bottom: -8%">
+<span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="190.0" height="202" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, waving hello" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) translateX(0px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-breathe">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) scale(1, 1)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-sway">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-10deg)">
+<g class="pmp-fb-c pmp-a-armSwayL">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-74deg)">
+<g class="pmp-fb-c pmp-a-waveR">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw1b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw1b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw1g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw1b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw1g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(0px, 0px)">
+<g class="pmp-tr-o" style="opacity: 1; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<g class="pmp-fb-c pmp-a-blink">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw1m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw1m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Meet Pompie -->
+<section id="meet" style="background: #FFFFFF; padding: 110px 32px 100px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="pw-reveal" style="max-width: 700px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #2E6FB8">Meet Pompie</p>
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px">A friend who plays along</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A6378">Pompie talks, waves, hops and thinks out loud. Your child sees how he feels, so every round feels like playing together, not like a test.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #F1F8FE; padding: 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="height: 196px; display: flex; align-items: flex-end; justify-content: center"><span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="164.0" height="175" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, happy" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) translateX(0px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-hop">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) scale(1, 1)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-sway">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(40deg)">
+<g class="pmp-fb-c pmp-a-flapL">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-40deg)">
+<g class="pmp-fb-c pmp-a-flapR">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw2b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw2b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw2g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw2b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw2g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(0px, 0px)">
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<g class="pmp-fb-c ">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw2m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw2m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+
+<g class="pmp-tr-o" style="opacity: 1"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Yay!</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A6378; text-align: center">Hops for joy when your child finds the right one.</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #F1F8FE; padding: 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="height: 196px; display: flex; align-items: flex-end; justify-content: center"><span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="164.0" height="175" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, thinking" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(-7deg) translateX(-4px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-rock">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) scale(1, 1)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b ">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-8deg)">
+<g class="pmp-fb-c ">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-22deg)">
+<g class="pmp-fb-c ">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw3b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw3b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw3g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw3b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw3g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(-7px, -9px)">
+<g class="pmp-tr-o" style="opacity: 1; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<g class="pmp-fb-c pmp-a-blink">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw3m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw3m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Hmm…</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A6378; text-align: center">Thinks it over after a wrong tap. Never sad, never a fail.</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #F1F8FE; padding: 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="height: 196px; display: flex; align-items: flex-end; justify-content: center"><span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="164.0" height="175" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, leaning to give a hint" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(7deg) translateX(6px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-nudge">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) scale(1, 1)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b ">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-8deg)">
+<g class="pmp-fb-c ">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-50deg)">
+<g class="pmp-fb-c pmp-a-pointR">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw4b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw4b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw4g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw4b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw4g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(9px, 2px)">
+<g class="pmp-tr-o" style="opacity: 1; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<g class="pmp-fb-c pmp-a-blink">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw4m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw4m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Look!</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A6378; text-align: center">Leans over and points when a little help is needed.</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #F1F8FE; padding: 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="height: 196px; display: flex; align-items: flex-end; justify-content: center"><span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="164.0" height="175" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, sleeping" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) translateX(0px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-sleep">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(-8deg) scale(1, 0.9)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b ">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-26deg)">
+<g class="pmp-fb-c ">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(26deg)">
+<g class="pmp-fb-c ">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw5b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw5b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw5g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw5b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw5g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(0px, 0px)">
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 0.08)">
+<g class="pmp-fb-c ">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 1; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw5m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw5m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(0.46, 0.34)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 0"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Good night</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A6378; text-align: center">Gets sleepy after a while, so play ends on its own, calmly.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- The islands -->
+<section id="islands" style="background: linear-gradient(180deg, #E8F5FD 0%, #D3ECFC 100%); padding: 110px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="pw-reveal" style="max-width: 700px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #2E6FB8">Five islands</p>
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px">The words of a little world</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A6378">Each island holds the things a young child meets every day. Pompie sails there in his little boat, and your child chooses where to go.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 20px">
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #FFFFFF; padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg class="pw-bob" viewBox="0 0 180 120" width="100%" style="max-width: 200px" role="img" aria-label="Home island with a house and a tree"><ellipse cx="90" cy="104" rx="82" ry="10" fill="#BEE3FB"></ellipse><path d="M12 102C22 84 56 76 90 76C124 76 158 84 168 102Z" fill="#B8E07A"></path><rect x="62" y="46" width="46" height="36" rx="3" fill="#FFF3E0"></rect><path d="M56 50L85 26L114 50Z" fill="#E8625C"></path><rect x="78" y="62" width="13" height="20" rx="2" fill="#8E5C20"></rect><rect x="96" y="56" width="8" height="8" rx="1.5" fill="#9AD3FB"></rect><rect x="132" y="56" width="5" height="22" rx="2" fill="#8E5C20"></rect><circle cx="134.5" cy="50" r="15" fill="#90D654"></circle></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Home</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A6378; text-align: center">Bed, cup, teddy and toothbrush</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #FFFFFF; padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg class="pw-bob2" viewBox="0 0 180 120" width="100%" style="max-width: 200px" role="img" aria-label="Town island with a building, a bus and traffic lights"><ellipse cx="90" cy="104" rx="82" ry="10" fill="#BEE3FB"></ellipse><path d="M12 102C22 84 56 76 90 76C124 76 158 84 168 102Z" fill="#DCE6EE"></path><rect x="40" y="30" width="34" height="52" rx="3" fill="#9FB3C4"></rect><g fill="#E8F5FD"><rect x="46" y="38" width="8" height="8"></rect><rect x="60" y="38" width="8" height="8"></rect><rect x="46" y="52" width="8" height="8"></rect><rect x="60" y="52" width="8" height="8"></rect></g><rect x="82" y="58" width="56" height="22" rx="7" fill="#F5C554"></rect><g fill="#9AD3FB"><rect x="88" y="62" width="10" height="8" rx="1.5"></rect><rect x="102" y="62" width="10" height="8" rx="1.5"></rect><rect x="116" y="62" width="10" height="8" rx="1.5"></rect></g><circle cx="94" cy="82" r="5" fill="#1C3E57"></circle><circle cx="126" cy="82" r="5" fill="#1C3E57"></circle><rect x="146" y="40" width="10" height="26" rx="3" fill="#1C3E57"></rect><circle cx="151" cy="46" r="3" fill="#E8625C"></circle><circle cx="151" cy="53" r="3" fill="#F5C554"></circle><circle cx="151" cy="60" r="3" fill="#90D654"></circle><rect x="149.5" y="66" width="3" height="14" fill="#1C3E57"></rect></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Town</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A6378; text-align: center">Bus, bike, shop and traffic lights</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #FFFFFF; padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg class="pw-bob3" viewBox="0 0 180 120" width="100%" style="max-width: 200px" role="img" aria-label="Nature island with a tree, a sunflower and a butterfly"><ellipse cx="90" cy="104" rx="82" ry="10" fill="#BEE3FB"></ellipse><path d="M12 102C22 84 56 76 90 76C124 76 158 84 168 102Z" fill="#A6DE69"></path><rect x="70" y="46" width="8" height="34" rx="3" fill="#8E5C20"></rect><circle cx="74" cy="36" r="24" fill="#6CB437"></circle><circle cx="56" cy="48" r="14" fill="#6CB437"></circle><circle cx="92" cy="48" r="14" fill="#6CB437"></circle><path d="M122 80V54" stroke="#6CB437" stroke-width="4" stroke-linecap="round"></path><g fill="#F5C554"><circle cx="122" cy="40" r="6"></circle><circle cx="131" cy="46" r="6"></circle><circle cx="131" cy="56" r="6"></circle><circle cx="122" cy="61" r="6"></circle><circle cx="113" cy="56" r="6"></circle><circle cx="113" cy="46" r="6"></circle></g><circle cx="122" cy="51" r="6.5" fill="#8E5C20"></circle><g fill="#E87A7C"><ellipse cx="148" cy="30" rx="7" ry="5" transform="rotate(-25 148 30)"></ellipse><ellipse cx="160" cy="30" rx="7" ry="5" transform="rotate(25 160 30)"></ellipse></g><rect x="152.5" y="26" width="3" height="10" rx="1.5" fill="#1C3E57"></rect></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Nature</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A6378; text-align: center">Animals, trees and flowers</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #FFFFFF; padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg class="pw-bob" viewBox="0 0 180 120" width="100%" style="max-width: 200px" role="img" aria-label="Picnic island with a blanket, a basket and an apple"><ellipse cx="90" cy="104" rx="82" ry="10" fill="#BEE3FB"></ellipse><path d="M12 102C22 84 56 76 90 76C124 76 158 84 168 102Z" fill="#B8E07A"></path><path d="M36 86L62 66H132L150 86Z" fill="#F6CDEB"></path><path d="M60 86L78 66M84 86L98 66M108 86L118 66M130 86L136 66M48 76H142" stroke="#EE84CE" stroke-width="3" opacity="0.6"></path><path d="M74 58Q90 34 106 58" fill="none" stroke="#C07E30" stroke-width="5" stroke-linecap="round"></path><path d="M66 56H114L108 78H72Z" fill="#D58A31"></path><path d="M70 64H110M72 71H108" stroke="#C07E30" stroke-width="2.5"></path><circle cx="128" cy="68" r="9" fill="#E8625C"></circle><path d="M128 59Q130 54 134 53" stroke="#6CB437" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Picnic</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A6378; text-align: center">Fruit, bread and things to eat</p>
+</div>
+<div class="pw-reveal pw-lift" style="border-radius: 30px; background: #FFFFFF; padding: 22px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg class="pw-bob2" viewBox="0 0 180 120" width="100%" style="max-width: 200px" role="img" aria-label="Ocean and beach island with a sailboat and a starfish"><ellipse cx="90" cy="104" rx="82" ry="10" fill="#BEE3FB"></ellipse><path d="M12 102C22 84 56 76 90 76C124 76 158 84 168 102Z" fill="#FCE9BD"></path><path d="M88 22V70" stroke="#8E5C20" stroke-width="3"></path><path d="M91 24L124 66H91Z" fill="#FFFFFF" stroke="#D3ECFC" stroke-width="2" stroke-linejoin="round"></path><path d="M85 32L60 66H85Z" fill="#74C1F7"></path><path d="M54 70H128L118 84H64Z" fill="#F09D3A"></path><path d="M146 82L148 88L154 88L149 92L151 98L146 94L141 98L143 92L138 88L144 88Z" fill="#F5C554"></path><path d="M30 92Q34 84 40 92" fill="#F6CDEB"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Ocean &amp; beach</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A6378; text-align: center">Boats, shells and sea animals</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- How it plays: iPhone -->
+<section style="background: #FFFFFF; padding: 110px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="pw-reveal" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #2E6FB8">How it plays</p>
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px">Little games, real first words</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A6378">Pompie asks, your child taps or drags. No reading needed: Pompie says every question out loud, and the games grow with your child.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px 20px">
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#2E6FB8" stroke-width="2.2"></circle><path d="M15.5 15.5L20 20" stroke="#2E6FB8" stroke-width="2.2" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">Find it</b><br><span style="color: #4A6378">Tap the picture Pompie names</span></span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="8" height="12" rx="2" stroke="#2E6FB8" stroke-width="2.2"></rect><rect x="13" y="7" width="8" height="12" rx="2" stroke="#2E6FB8" stroke-width="2.2"></rect></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">Memory</b><br><span style="color: #4A6378">Turn the cards, find the pairs</span></span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5S21.5 12 21.5 12S18 18.5 12 18.5S2.5 12 2.5 12Z" stroke="#2E6FB8" stroke-width="2.2" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.6" stroke="#2E6FB8" stroke-width="2.2"></circle></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">I spy</b><br><span style="color: #4A6378">Spot things in a busy picture</span></span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="#2E6FB8" stroke-width="2.2"></circle><circle cx="12" cy="12" r="2.6" stroke="#2E6FB8" stroke-width="2.2"></circle><circle cx="18" cy="12" r="2.6" stroke="#2E6FB8" stroke-width="2.2"></circle></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">Count</b><br><span style="color: #4A6378">Put just enough in the basket</span></span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5V19M5 8L8 5M14 5H18L14 12H18.5M14 19H18" stroke="#2E6FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">Where is seven?</b><br><span style="color: #4A6378">Tap the number Pompie says</span></span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: #E8F5FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 19L11 5H13L18 19M8.2 13.5H15.8" stroke="#2E6FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size: 17px; line-height: 1.45"><b style="font-weight: 600">Letters, colours &amp; more</b><br><span style="color: #4A6378">Hear them, find them, play with them</span></span></li>
+</ul>
+</div>
+<div class="pw-reveal" style="flex: 1 1 480px; min-width: 0; display: flex; justify-content: center; align-items: center; gap: 2.5%">
+<div class="pw-float2" style="width: 31%; max-width: 190px; margin-top: 60px; border-radius: 30px; background: #1B2A38; padding: 2.4%; box-shadow: 0 22px 46px rgba(28, 62, 87, 0.22)">
+<img src="assets/iphone-memory.jpg" alt="The memory game with question-mark cards" style="display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 22px">
+</div>
+<div class="pw-float" style="width: 35%; max-width: 220px; border-radius: 34px; background: #1B2A38; padding: 2.6%; box-shadow: 0 28px 56px rgba(28, 62, 87, 0.26)">
+<img src="assets/iphone-map.jpg" alt="The island map on iPhone, Pompie in his boat" style="display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 26px">
+</div>
+<div class="pw-float2" style="width: 31%; max-width: 190px; margin-top: 60px; border-radius: 30px; background: #1B2A38; padding: 2.4%; box-shadow: 0 22px 46px rgba(28, 62, 87, 0.22)">
+<img src="assets/iphone-count.jpg" alt="Counting: put three chicks in the basket" style="display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 22px">
+</div>
+</div>
+</div>
+</section>
+
+<!-- iPad -->
+<section style="background: linear-gradient(180deg, #F7FBFE 0%, #EAF5FD 100%); padding: 110px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap-reverse; gap: 64px; align-items: center">
+<div class="pw-reveal" style="flex: 1.4 1 560px; min-width: 0; position: relative">
+<div class="pw-float" style="border-radius: 40px; background: #1B2A38; padding: 2.6%; box-shadow: 0 36px 80px rgba(28, 62, 87, 0.26)">
+<img src="assets/ipad-find.jpg" alt="A find game on iPad: Pompie beside a big board of pictures" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px">
+</div>
+</div>
+<div class="pw-reveal" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #2E6FB8">Made for iPad too</p>
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px">Room to play on the big screen</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A6378">On iPad, Pompie stands next to a roomy board with big pictures that small fingers can't miss. Turn it sideways and the islands open up around a sunny bay.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; align-items: center; gap: 10px; font-size: 17px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Upright or sideways</li>
+<li style="display: flex; align-items: center; gap: 10px; font-size: 17px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Big, friendly touch targets</li>
+<li style="display: flex; align-items: center; gap: 10px; font-size: 17px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17L19 7" stroke="#4FA43A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Plays without internet</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- For parents -->
+<section id="parents" style="background: #FFFFFF; padding: 110px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="pw-reveal" style="max-width: 700px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #2E6FB8">For parents</p>
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px">Made to be calm, safe and kind</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A6378">No scores, no streaks and no timers for your child. Pompie cheers when something goes right and simply thinks along when it doesn't.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div class="pw-reveal pw-lift" style="padding: 32px; border-radius: 30px; background: #F1F8FE; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4A6.5 6.5 0 0 0 20 14.5Z" stroke="#2E6FB8" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Calm play</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A6378">A short play each day, then Pompie gets sleepy and says good night. You choose how long in the parents' corner.</p>
+</div>
+<div class="pw-reveal pw-lift" style="padding: 32px; border-radius: 30px; background: #F1F8FE; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L19 6V11C19 15.5 16 19 12 21C8 19 5 15.5 5 11V6Z" stroke="#2E6FB8" stroke-width="2" stroke-linejoin="round"></path><path d="M9 12L11 14L15 10" stroke="#2E6FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">No ads, no accounts</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A6378">No advertising, no sign-up and no tracking. Just Pompie and your child.</p>
+</div>
+<div class="pw-reveal pw-lift" style="padding: 32px; border-radius: 30px; background: #F1F8FE; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#2E6FB8" stroke-width="2"></rect><path d="M10.5 18H13.5" stroke="#2E6FB8" stroke-width="2" stroke-linecap="round"></path></svg></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">Stays on your device</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A6378">Everything Pompie remembers stays on your phone or tablet. Nothing is sent anywhere.</p>
+</div>
+<div class="pw-reveal pw-lift" style="padding: 32px; border-radius: 30px; background: #F1F8FE; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="#2E6FB8" stroke-width="2"></rect><path d="M8.5 10.5V7.5A3.5 3.5 0 0 1 15.5 7.5V10.5" stroke="#2E6FB8" stroke-width="2"></path></svg></div>
+<h3 style="margin: 0; font-size: 23px; font-weight: 600">A corner for you</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A6378">Behind a small sum for grown-ups: see what your child played this week, choose the language and the play time.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Questions -->
+<section style="background: #F7FBFE; padding: 100px 32px">
+<div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<h2 class="pw-reveal" style="margin: 0; font-size: clamp(34px, 4vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.8px; text-align: center">Questions from parents</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<details class="pw-reveal" style="border-radius: 24px; background: #FFFFFF; padding: 24px 28px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 20px; font-weight: 600">Which ages is Pompie for?<svg class="pw-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="#2E6FB8" stroke-width="2.4" stroke-linecap="round"></path></svg></summary>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #4A6378">Pompie is made for children from 3 to 6. You set your child's age when you start, and the games adjust themselves as your child plays.</p>
+</details>
+<details class="pw-reveal" style="border-radius: 24px; background: #FFFFFF; padding: 24px 28px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 20px; font-weight: 600">Which languages does Pompie speak?<svg class="pw-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="#2E6FB8" stroke-width="2.4" stroke-linecap="round"></path></svg></summary>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #4A6378">Dutch and English. Choose one in the parents' corner, and Pompie says every question out loud, so your child doesn't need to read.</p>
+</details>
+<details class="pw-reveal" style="border-radius: 24px; background: #FFFFFF; padding: 24px 28px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 20px; font-weight: 600">Does it need the internet?<svg class="pw-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="#2E6FB8" stroke-width="2.4" stroke-linecap="round"></path></svg></summary>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #4A6378">No. Pompie plays without a connection and doesn't send anything anywhere. Handy in the car or on holiday, too.</p>
+</details>
+<details class="pw-reveal" style="border-radius: 24px; background: #FFFFFF; padding: 24px 28px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 20px; font-weight: 600">When can we play?<svg class="pw-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="#2E6FB8" stroke-width="2.4" stroke-linecap="round"></path></svg></summary>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #4A6378">Pompie is coming to the App Store first, for iPhone and iPad. Send us a message below and we'll let you know when he sets sail.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- Launch -->
+<section id="launch" style="background: #F7FBFE; padding: 0 32px 110px">
+<div class="pw-reveal" style="position: relative; max-width: 1240px; margin: 0 auto; border-radius: 44px; background: linear-gradient(135deg, #1C3E57 0%, #24557A 100%); padding: 72px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 600 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; opacity: 0.18">
+<path class="pw-wave" d="M0 60C100 30 200 30 300 55C400 80 500 80 600 55V120H0Z" fill="#74C1F7"></path>
+</svg>
+<div style="position: relative; flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -1px; color: #FFFFFF">Pompie is almost ready to sail</h2>
+<p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #C9DBEA">Coming to the App Store first. Want to hear when he sets sail? Send us a short message and we'll let you know.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="pw-btn" href="mailto:[YOUR EMAIL]" style="display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px; border-radius: 30px; background: #FFC844; box-shadow: 0 4px 0 #E3A21A; color: #1C3E57; font-size: 19px; font-weight: 600; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="#1C3E57" stroke-width="2.2"></rect><path d="M4 7L12 13L20 7" stroke="#1C3E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Tell me when it's ready</a>
+</div>
+</div>
+<div style="position: relative; flex: 0 1 300px; display: flex; justify-content: center">
+<span class="pw-pompie" style="display: inline-block; line-height: 0"><svg width="250.0" height="266" viewBox="-30 -40 429 457" fill="none" role="img" aria-label="Pompie, cheering" style="overflow: visible">
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) translateX(0px)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-jump">
+<path d="M134.005 352.4H126.005C113.855 352.4 104.005 362.25 104.005 374.4C104.005 386.55 113.855 396.4 126.005 396.4H134.005C146.156 396.4 156.005 386.55 156.005 374.4C156.005 362.25 146.156 352.4 134.005 352.4Z" fill="#4A86D8"></path>
+<path d="M242.005 352.4H234.005C221.855 352.4 212.005 362.25 212.005 374.4C212.005 386.55 221.855 396.4 234.005 396.4H242.005C254.156 396.4 264.005 386.55 264.005 374.4C264.005 362.25 254.156 352.4 242.005 352.4Z" fill="#4A86D8"></path>
+<g class="pmp-fb-b pmp-tr" style="transform: rotate(0deg) scale(1, 1)">
+<g class="pmp-fb-b ">
+<g class="pmp-fb-b pmp-a-wiggle">
+<path d="M167.205 92.8C167.205 77.6 155.672 62.3333 132.605 47" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M185.206 92.4C185.206 68.9333 187.072 45.4667 190.806 22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<path d="M202.005 93.0002C202.005 78.7335 214.472 64.4669 239.405 50.2002" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#4A86D8"></path>
+<circle cx="132.605" cy="47" r="17" fill="#4A86D8"></circle>
+<circle cx="190.805" cy="22" r="22" fill="#4A86D8"></circle>
+<circle cx="239.405" cy="50.2" r="17" fill="#4A86D8"></circle>
+</g>
+</g>
+</g>
+<g transform="translate(68 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(90deg)">
+<g class="pmp-fb-c pmp-a-pumpL">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C-22 9 -42 26 -56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<g transform="translate(300 236.4)">
+<g class="pmp-fb-c pmp-tr-arm" style="transform: rotate(-90deg)">
+<g class="pmp-fb-c pmp-a-pumpR">
+<rect x="-130" y="-130" width="260" height="260" fill="none"></rect>
+<path d="M0 0C22 9 42 26 56 52" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke="#6497DA"></path>
+</g>
+</g>
+</g>
+<path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" fill="#7AAEEA"></path>
+<clipPath id="pw6b"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z"></path></clipPath>
+<g clip-path="url(#pw6b)"><ellipse cx="184.005" cy="348.4" rx="88" ry="84" fill="#E8F1FC"></ellipse></g>
+<linearGradient id="pw6g" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+<stop offset="0" stop-color="#6497DA" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="0.8" stop-color="#6497DA" stop-opacity="1"></stop>
+<stop offset="1" stop-color="#6497DA" stop-opacity="0"></stop>
+</linearGradient>
+<g clip-path="url(#pw6b)" style="opacity: 1"><path d="M48.0054 196.4C48.0054 116.4 92.0054 80.3999 184.005 80.3999C276.005 80.3999 320.005 116.4 320.005 196.4V288.4C320.005 348.4 280.005 372.4 184.005 372.4C88.0054 372.4 48.0054 348.4 48.0054 288.4V196.4Z" stroke="url(#pw6g)" stroke-width="7" fill="none" opacity="0.75"></path></g>
+<g class="pmp-tr" style="transform: translate(0px, 0px)">
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<g class="pmp-fb-c ">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="144.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="240.005" cy="158.6" r="8" fill="#FFFFFF"></circle>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<path d="M115 178Q136 148 157 178M211 178Q232 148 253 178" stroke="#152F44" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0; transition-delay: 0s">
+<path d="M116 166Q136 184 156 166M212 166Q232 184 252 166" stroke="#152F44" stroke-width="9" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle cx="136.005" cy="168.4" r="22" fill="#152F44"></circle>
+<circle cx="232.005" cy="168.4" r="22" fill="#152F44"></circle>
+<path d="M111 170.4A25 25 0 0 1 161 170.4ZM207 170.4A25 25 0 0 1 257 170.4Z" fill="#7AAEEA"></path>
+<path d="M113 170.4H159M209 170.4H255" stroke="#152F44" stroke-width="6" stroke-linecap="round"></path>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+<g class="pmp-fb-t pmp-tr" style="transform: scale(1.35)">
+<g class="pmp-fb-t ">
+<path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z" fill="#832D29"></path>
+<clipPath id="pw6m"><path d="M169.005 196.4H199.005C200.331 196.4 201.603 196.927 202.541 197.864C203.479 198.802 204.005 200.074 204.005 201.4C204.005 214.4 195.005 224.4 184.005 224.4C173.005 224.4 164.005 214.4 164.005 201.4C164.005 200.074 164.532 198.802 165.47 197.864C166.408 196.927 167.679 196.4 169.005 196.4Z"></path></clipPath>
+<g clip-path="url(#pw6m)"><ellipse cx="184.005" cy="226.4" rx="17" ry="14" fill="#EC5A53"></ellipse></g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g class="pmp-fb-c pmp-tr" style="transform: scale(1, 1)">
+<ellipse cx="184.005" cy="212" rx="13" ry="15" fill="#832D29"></ellipse>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M168 210Q176 202 184 208T200 205" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<path d="M172 206Q184 215 196 206" stroke="#832D29" stroke-width="7" stroke-linecap="round"></path>
+</g>
+</g>
+</g>
+</g>
+<g class="pmp-tr-o" style="opacity: 1">
+
+<g class="pmp-tr-o" style="opacity: 1"><path class="pmp-fb-c pmp-a-tw" d="M22 64Q22 84 42 84Q22 84 22 104Q22 84 2 84Q22 84 22 64Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 1"><path class="pmp-fb-c pmp-a-tw2" d="M346 103Q346 118 361 118Q346 118 346 133Q346 118 331 118Q346 118 346 103Z" fill="#F6C350"></path></g>
+
+<g class="pmp-tr-o" style="opacity: 1"><path class="pmp-fb-c pmp-a-tw3" d="M330 -9Q330 4 343 4Q330 4 330 17Q330 4 317 4Q330 4 330 -9Z" fill="#F6C350"></path></g>
+
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<circle class="pmp-a-d1" cx="292" cy="104" r="7" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d2" cx="314" cy="84" r="9" fill="#9FB3C4"></circle>
+<circle class="pmp-a-d3" cx="342" cy="60" r="12" fill="#9FB3C4"></circle>
+</g>
+<g class="pmp-tr-o" style="opacity: 0">
+<g font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#152F44" opacity="0.7">
+<text class="pmp-fb-c pmp-a-z" x="286" y="108" font-size="40">z</text>
+<text class="pmp-fb-c pmp-a-z2" x="318" y="70" font-size="32">z</text>
+<text class="pmp-fb-c pmp-a-z3" x="346" y="38" font-size="24">z</text>
+</g>
+</g>
+</svg></span>
+</div>
+</div>
+</section>
+
+<footer style="background: #FFFFFF; padding: 40px 32px; border-top: 1px solid #E6EEF5">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p style="margin: 0; font-size: 16px; color: #4A6378">© 2026 Pompie. Made with care.</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<a href="#parents" style="font-size: 16px; text-decoration: none">For parents</a>
+<a href="[PRIVACY PAGE LINK]" style="font-size: 16px; text-decoration: none">Privacy</a>
+<a href="mailto:[YOUR EMAIL]" style="font-size: 16px; text-decoration: none">Contact</a>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>
