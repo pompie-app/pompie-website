@@ -163,7 +163,7 @@ body = body.replace("Made with care .", "Made with care.")
 
 title = "Pompie: a calm learning game for ages 3 to 6"
 desc = ("Pompie sails your child from island to island to find, count and name "
-        "the things of everyday life, in Dutch or English. No ads, no accounts, "
+        "the things of everyday life. No ads, no accounts, "
         "nothing leaves the device. Coming soon to the App Store.")
 out = f"""<!doctype html>
 <html lang="en">
