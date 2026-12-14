@@ -164,9 +164,8 @@ assert "/_blob/" not in body
 body = body.replace("Made with care .", "Made with care.")
 
 title = "Pompie: a calm learning game for ages 3 to 6"
-desc = ("Pompie sails your child from island to island to find, count and name "
-        "the things of everyday life. No ads, no accounts, "
-        "nothing leaves the device. Coming soon to the App Store.")
+desc = ("Sail from island to island with Pompie to find, count and name everyday things. "
+        "No ads, no accounts, nothing leaves the device. Coming soon to the App Store.")
 out = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -177,7 +176,9 @@ out = f"""<!doctype html>
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/ipad-map.jpg">
+<meta property="og:image" content="https://pompieworld.com/assets/ipad-map.jpg">
+<meta property="og:url" content="https://pompieworld.com/">
+<link rel="canonical" href="https://pompieworld.com/">
 <meta name="theme-color" content="#E8F5FD">
 <link rel="icon" type="image/png" href="assets/pompie-icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
