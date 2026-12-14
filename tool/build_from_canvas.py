@@ -135,13 +135,15 @@ head_bits = re.search(r"<helmet>(.*?)</helmet>", body, re.S)[1]
 body = re.sub(r"<helmet>.*?</helmet>", "", body, flags=re.S)
 css = re.search(r"<style>(.*?)</style>", head_bits, re.S)[1]
 
-# The app icon as the logo.
-body = re.sub(
-    r'<dc-import name="IconArt"[^>]*></dc-import>',
-    '<img src="assets/pompie-icon.png" alt="" width="40" height="40" '
-    'style="display: block; border-radius: 9px">',
-    body,
-)
+# The app icon as the logo (and in the footer).
+def icon(mm):
+    size = int(float(re.search(r'size="([0-9.]+)"', mm[0])[1]))
+    r = round(size * 0.2237)
+    return (f'<img src="assets/pompie-icon.png" alt="" width="{size}" height="{size}" '
+            f'style="display: block; border-radius: {r}px">')
+
+
+body = re.sub(r'<dc-import name="IconArt"[^>]*></dc-import>', icon, body)
 
 
 def mount(mm):
@@ -184,7 +186,7 @@ out = f"""<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
 <style>
 html{{scroll-behavior:smooth}}
-@media (max-width: 640px){{nav a[href="#meet"],nav a[href="#islands"],nav a[href="#parents"]{{display:none}}#launch>div{{padding:48px 28px !important;border-radius:32px !important}}}}
+
 {css.strip()}
 {pmp_css.strip()}
 </style>
