@@ -21,20 +21,20 @@ ICON_PNG = Path(sys.argv[3])
 
 # Screenshots on the canvas page (asset id -> local file).
 IMAGES = {
-    "b6bb627d05f0447314775ac448cc6745": "/home/claude/site/tablet_map_landscape.jpg",
-    "913cecd8c4a266d7f1b5f8ed2edfda95": "/home/claude/site/game_home_find.jpg",
-    "2c0d470512eb261e780b2c2d45434f20": "/home/claude/site/game_home_memory.jpg",
-    "47da4b8b1919331967d38d964e017660": "/home/claude/site/map.jpg",
-    "fc4e741a2bd2f900933e7144d0a89a7a": "/home/claude/site/game_nature_count.jpg",
-    "9c1e6704187328328f4174c89cf42bf1": "/home/claude/site/tablet_game_find_landscape.jpg",
+    "12f0ac1cc52992bfd9c49746c3641d72": "/home/claude/site/tablet_map_landscape.jpg",
+    "6253ed1d55137587a08c5be6f5bd5b75": "/home/claude/site/game_home_find.jpg",
+    "e78ff3916d19c5bff59806ac6f23c9f8": "/home/claude/site/game_home_memory.jpg",
+    "3a5422cb92893b3cdb49fa2ee0a2d190": "/home/claude/site/map.jpg",
+    "c90bced507be34c6387ae70737321d70": "/home/claude/site/game_nature_count.jpg",
+    "245c613dbd9fec4cc9383f945611e9e7": "/home/claude/site/tablet_game_find_landscape.jpg",
 }
 NAMES = {
-    "b6bb627d05f0447314775ac448cc6745": "ipad-map.jpg",
-    "913cecd8c4a266d7f1b5f8ed2edfda95": "iphone-find.jpg",
-    "2c0d470512eb261e780b2c2d45434f20": "iphone-memory.jpg",
-    "47da4b8b1919331967d38d964e017660": "iphone-map.jpg",
-    "fc4e741a2bd2f900933e7144d0a89a7a": "iphone-count.jpg",
-    "9c1e6704187328328f4174c89cf42bf1": "ipad-find.jpg",
+    "12f0ac1cc52992bfd9c49746c3641d72": "ipad-map.jpg",
+    "6253ed1d55137587a08c5be6f5bd5b75": "iphone-find.jpg",
+    "e78ff3916d19c5bff59806ac6f23c9f8": "iphone-memory.jpg",
+    "3a5422cb92893b3cdb49fa2ee0a2d190": "iphone-map.jpg",
+    "c90bced507be34c6387ae70737321d70": "iphone-count.jpg",
+    "245c613dbd9fec4cc9383f945611e9e7": "ipad-find.jpg",
 }
 
 master = MASTER.read_text()
