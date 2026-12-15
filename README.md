@@ -1,6 +1,6 @@
 # Pompie website
 
-The landing page for Pompie, a calm learning game for children aged 3 to 7.
+The landing page for Pompie, a calm learning game for children aged 3 to 6.
 A plain static site (one `index.html` and `assets/`), served by GitHub Pages
 from the `main` branch.
 
