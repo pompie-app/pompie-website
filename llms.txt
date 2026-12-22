@@ -1,0 +1,27 @@
+# Pompie
+
+> Pompie is a calm learning game for children aged 3 to 6, for iPhone and iPad (coming soon to the App Store). A picture book that plays along: Pompie asks, the child points, and when the play time the parent chose is up, Pompie goes to sleep. No ads, no accounts, no tracking, works offline.
+
+## Facts
+
+- For: children aged 3 to 6. It starts at the child's age and adapts by itself.
+- Learns: everyday words, counting, recognizing numbers, colors, first letters and sounds.
+- How it plays: the child sails between five islands (home, town, nature, picnic, ocean and beach) and plays short games: finding things, colors, what the animal is doing, letters and first sounds, counting into a basket, "where is seven?", memory pairs and I spy.
+- No reading needed: everything is said out loud in a real, calm recorded voice.
+- Languages: English and Dutch; more to come. Suits bilingual families.
+- Screen time: the parent sets 1 to 30 minutes a day; then Pompie falls asleep and the game stops.
+- No scores, streaks, points, timers, notifications or pop-ups for the child. A wrong tap is just another try.
+- Privacy: no ads, no accounts, no tracking, no analytics; nothing about the child leaves the device; no access to camera, microphone, photos, contacts or location.
+- Parents' corner behind a grown-up sum: last 7 days, words learned, age, language, play time; up to four children with their own progress.
+- Accessibility: color-blind setting, screen-reader labels, large text, vibration on or off.
+- Works fully offline.
+- Made by André and Dide, a couple in the Netherlands, for their own little brothers.
+
+## Pages
+
+- [Home and parents' questions](https://pompieworld.com/)
+- [Help and support](https://pompieworld.com/support.html)
+- [Privacy](https://pompieworld.com/privacy.html)
+- [Terms of use](https://pompieworld.com/terms.html)
+
+Contact: hello@pompieworld.com
