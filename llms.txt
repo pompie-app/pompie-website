@@ -11,10 +11,11 @@
 - Languages: English and Dutch; more to come. Suits bilingual families.
 - Screen time: the parent sets 1 to 30 minutes a day; then Pompie falls asleep and the game stops.
 - No scores, streaks, points, timers, notifications or pop-ups for the child. A wrong tap is just another try.
-- Privacy: no ads, no accounts, no tracking, no analytics; nothing about the child leaves the device; no access to camera, microphone, photos, contacts or location.
+- Privacy: no ads, no accounts, no tracking, no analytics; nothing about the child leaves the device (only a purchase receipt does, if you buy Pompie Plus); no access to camera, microphone, photos, contacts or location.
 - Parents' corner behind a grown-up sum: last 7 days, words learned, age, language, play time; up to four children with their own progress.
 - Accessibility: color-blind setting, screen-reader labels, large text, vibration on or off.
-- Works fully offline.
+- Price: the Nature island is free forever; Pompie Plus opens every island, with a 30-day free trial, then $29.99 a year, or $59.99 once. Bought only in the parents' corner; no ads.
+- Works fully offline. Only a purchase sends anything: the App Store receipt, nothing about the child.
 - Made by André and Dide, a couple in the Netherlands, for their own little brothers.
 
 ## Pages
